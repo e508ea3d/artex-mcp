@@ -30,9 +30,26 @@ Built and tested against ARTEX **0.7.x**.
 
 ## Install
 
-Choose one:
+Choose one. You don't need Go for the first two.
 
-**Prebuilt binary.** Download the archive for your OS and CPU from
+**One-line installer (recommended).** This downloads the right prebuilt binary for your OS and
+CPU, checks it against the release checksums, and installs it.
+
+```bash
+# macOS / Linux → ~/.local/bin/artex-mcp
+curl -fsSL https://raw.githubusercontent.com/e508ea3d/artex-mcp/main/install.sh | sh
+```
+
+```powershell
+# Windows (PowerShell) → %LOCALAPPDATA%\Programs\artex-mcp\artex-mcp.exe
+irm https://raw.githubusercontent.com/e508ea3d/artex-mcp/main/install.ps1 | iex
+```
+
+Set `ARTEX_MCP_VERSION=v0.1.0` to pin a version, or `ARTEX_MCP_INSTALL_DIR` to change where the
+binary goes. The installer prints the absolute path you'll need for the client config. To see
+what you're running first, read [install.sh](install.sh) or [install.ps1](install.ps1).
+
+**Manual download.** Download the archive for your OS and CPU from
 [Releases](https://github.com/e508ea3d/artex-mcp/releases), extract it, and put `artex-mcp`
 somewhere stable, for example `~/.local/bin/`. On macOS, if the binary is blocked, clear the
 download quarantine with `xattr -d com.apple.quarantine ~/.local/bin/artex-mcp`.

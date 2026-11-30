@@ -33,21 +33,32 @@ Ask the user for anything you don't already know:
 
 ## Step 2: Install the binary
 
-Use the first option that works:
+Use the first option that works. Go is **not** required for a) or b).
 
 ```bash
-# a) Go is installed (go version >= 1.22)
+# a) macOS / Linux: installer (prebuilt binary, checksum-verified)
+curl -fsSL https://raw.githubusercontent.com/e508ea3d/artex-mcp/main/install.sh | sh
+BIN="$HOME/.local/bin/artex-mcp"        # or the path the installer printed
+```
+
+```powershell
+# b) Windows (PowerShell): installer
+irm https://raw.githubusercontent.com/e508ea3d/artex-mcp/main/install.ps1 | iex
+$BIN = "$env:LOCALAPPDATA\Programs\artex-mcp\artex-mcp.exe"
+```
+
+```bash
+# c) Go is installed (go version >= 1.22)
 go install github.com/e508ea3d/artex-mcp@latest
 BIN="$(go env GOPATH)/bin/artex-mcp"
 
-# b) From a clone of this repo
+# d) From a clone of this repo (needs Go)
 make build && BIN="$PWD/bin/artex-mcp"
-
-# c) No Go: download the release archive for this OS/arch from
-#    https://github.com/e508ea3d/artex-mcp/releases, extract it to ~/.local/bin/,
-#    then: BIN="$HOME/.local/bin/artex-mcp"
-#    macOS only, if it is blocked: xattr -d com.apple.quarantine "$BIN"
 ```
+
+If the installer says no release was found, the repo has no published release yet. Use c) or
+d), or tell the user. On Windows, write the path in JSON configs with doubled backslashes
+(`C:\\Users\\…\\artex-mcp.exe`).
 
 **Check:** `"$BIN" version` prints `artex-mcp <version>`. Record the **absolute** path in `$BIN`;
 client configs need it, because GUI clients don't inherit the shell `PATH`.

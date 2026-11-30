@@ -11,11 +11,18 @@ builds:
     goarch: [amd64, arm64]
 
 archives:
-  - formats: [tar.gz]
+  # install.sh / install.ps1 depend on this exact name: keep them in sync.
+  - name_template: "{{ .ProjectName }}_{{ .Version }}_{{ .Os }}_{{ .Arch }}"
+    formats: [tar.gz]
     format_overrides:
       - goos: windows
         formats: [zip]
     files: [README.md, AGENTS.md, LICENSE, examples/*]
+
+release:
+  extra_files:
+    - glob: install.sh
+    - glob: install.ps1
 
 checksum:
   name_template: checksums.txt

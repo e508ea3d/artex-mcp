@@ -1,0 +1,5 @@
+/bin/
+/dist/
+/artex-mcp
+*.exe
+.env

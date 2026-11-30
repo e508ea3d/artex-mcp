@@ -1,0 +1,21 @@
+{
+  "inputs": [
+    {
+      "type": "promptString",
+      "id": "artex-password",
+      "description": "ARTEX admin password",
+      "password": true
+    }
+  ],
+  "servers": {
+    "artex": {
+      "type": "stdio",
+      "command": "/absolute/path/to/artex-mcp",
+      "args": [],
+      "env": {
+        "ARTEX_URL": "http://localhost:8787",
+        "ARTEX_PASSWORD": "${input:artex-password}"
+      }
+    }
+  }
+}

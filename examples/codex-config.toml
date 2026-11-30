@@ -1,0 +1,5 @@
+# Append to ~/.codex/config.toml
+[mcp_servers.artex]
+command = "/absolute/path/to/artex-mcp"
+args = []
+env = { ARTEX_URL = "http://localhost:8787", ARTEX_PASSWORD = "your-admin-password" }
